@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlackBerry × BerrIA — Preventa Exclusiva Fase 2</title>
+  <meta name="description" content="Pantalla completa. Cero teclado físico. Impulsado por BerrIA, el primer asistente autónomo diseñado para quitarte el estrés de tu teléfono." />
+
+  <!-- Tipografía oficial: Space Grotesk (Títulos) y Plus Jakarta Sans (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN con configuración estricta de paleta (cero blancos puros) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            carbon: '#0A0A0C',
+            surface: '#13151A',
+            borderSubtle: '#282B33',
+            titanium: '#D8DCE3',
+            muted: '#8E939E',
+            led: '#00FF66',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-carbon: #0A0A0C;
+      --bg-surface: #13151A;
+      --border-subtle: #282B33;
+      --text-titanium: #D8DCE3;
+      --text-muted: #8E939E;
+      --accent-led: #00FF66;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-carbon);
+      color: var(--text-titanium);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Pulso sutil del indicador LED verde */
+    @keyframes ledPulse {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px rgba(0, 255, 102, 0.85), 0 0 18px rgba(0, 255, 102, 0.35);
+      }
+      50% {
+        opacity: 0.55;
+        box-shadow: 0 0 4px rgba(0, 255, 102, 0.45), 0 0 10px rgba(0, 255, 102, 0.15);
+      }
+    }
+
+    .led-dot {
+      display: inline-block;
+      background-color: var(--accent-led);
+      border-radius: 9999px;
+      animation: ledPulse 2.6s ease-in-out infinite;
+    }
+
+    .led-dot-dim {
+      display: inline-block;
+      background-color: rgba(0, 255, 102, 0.35);
+      border-radius: 9999px;
+      box-shadow: 0 0 6px rgba(0, 255, 102, 0.25);
+    }
+
+    /* Navbar con backdrop blur */
+    .glass-nav {
+      background-color: rgba(10, 10, 12, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Fondo atmosférico para el Hero (visible incluso sin el MP4 local) */
+    .hero-atmosphere {
+      background:
+        radial-gradient(circle at 72% 38%, rgba(0, 255, 102, 0.09) 0%, rgba(10, 10, 12, 0) 46%),
+        radial-gradient(circle at 24% 68%, rgba(216, 220, 227, 0.06) 0%, rgba(10, 10, 12, 0) 52%),
+        linear-gradient(180deg, #0D0F13 0%, #0A0A0C 100%);
+    }
+
+    /* Animaciones suaves de aparición con IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transición interna de la pantalla de demo */
+    .screen-fade {
+      animation: screenFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes screenFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar discreto */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282B33;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3A3F4B;
+    }
+
+    /* Brillo sutil del botón físico lateral en el mockup */
+    .side-btn-glow {
+      background: linear-gradient(180deg, #1E2128 0%, #00FF66 50%, #1E2128 100%);
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.65);
+      transition: all 0.4s ease;
+    }
+    .side-btn-glow.dimmed {
+      background: linear-gradient(180deg, #1E2128 0%, rgba(0, 255, 102, 0.35) 50%, #1E2128 100%);
+      box-shadow: 0 0 5px rgba(0, 255, 102, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-carbon text-titanium selection:bg-led selection:text-carbon">
+
+  <!-- =========================================================
+       1. NAVBAR FIJA MINIMALISTA
+  ========================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Izquierda: Logo tipográfico + LED -->
+      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="led-dot w-2 h-2 shrink-0" aria-hidden="true"></span>
+        <span class="font-display text-base sm:text-lg font-semibold tracking-tight text-titanium group-hover:text-led transition-colors">
+          BlackBerry <span class="text-muted font-normal mx-0.5">×</span> BerrIA
+        </span>
+      </a>
+
+      <!-- Centro: Enlaces desktop -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-muted" aria-label="Navegación principal">
+        <a href="#berria" class="hover:text-titanium transition-colors">BerrIA</a>
+        <a href="#preventa" class="hover:text-titanium transition-colors">Preventa VIP</a>
+        <a href="#sucursales" class="hover:text-titanium transition-colors">Sucursales</a>
+      </nav>
+
+      <!-- Derecha: Botón Reservar + Menú móvil -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#preventa"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-led text-carbon text-xs sm:text-sm font-semibold tracking-tight hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_24px_rgba(0,255,102,0.18)]"
+        >
+          Reservar — $9,999 MXN
+        </a>
+
+        <!-- Botón hamburguesa móvil -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-borderSubtle bg-surface text-titanium hover:border-muted transition-colors"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-borderSubtle bg-carbon/95 backdrop-blur-xl px-5 py-6">
+      <nav class="flex flex-col gap-4 text-base font-medium text-titanium">
+        <a href="#berria" class="mobile-nav-link py-2 border-b border-borderSubtle/60 hover:text-led transition-colors">BerrIA</a>
+        <a href="#preventa" class="mobile-nav-link py-2 border-b border-borderSubtle/60 hover:text-led transition-colors">Preventa VIP</a>
+        <a href="#sucursales" class="mobile-nav-link py-2 border-b border-borderSubtle/60 hover:text-led transition-colors">Sucursales</a>
+        <a
+          href="#preventa"
+          class="mobile-nav-link mt-2 inline-flex items-center justify-center w-full py-3.5 rounded-full bg-led text-carbon text-sm font-semibold"
+        >
+          Reservar — $9,999 MXN
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- =========================================================
+         2. HERO BANNER CON VIDEO COMERCIAL
+    ========================================================== -->
+    <section class="relative min-h-[92vh] w-full flex items-end sm:items-center pt-24 pb-20 sm:pb-24 overflow-hidden hero-atmosphere border-b border-borderSubtle/60">
+      <!-- Video comercial full-bleed -->
+      <video
+        id="heroVideo"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+        autoplay
+        muted
+        loop
+        playsinline
+        src="comercial_blackberry.mp4"
+      ></video>
+
+      <!-- Capa de gradiente oscuro limpio -->
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(180deg, rgba(10,10,12,0.58) 0%, rgba(10,10,12,0.42) 45%, rgba(10,10,12,0.92) 100%), linear-gradient(90deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.45) 55%, rgba(10,10,12,0.25) 100%);"
+      ></div>
+
+      <!-- Contenido principal del Hero -->
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div class="max-w-3xl">
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/90 border border-borderSubtle mb-7">
+            <span class="led-dot w-2 h-2"></span>
+            <span class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-titanium">
+              FASE 2 — PREVENTA EXCLUSIVA
+            </span>
+          </div>
+
+          <!-- Título principal -->
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.04] text-titanium mb-6">
+            ¿Nos extrañaste?<br />
+            <span class="text-titanium">Volvimos.</span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="text-base sm:text-xl text-muted leading-relaxed max-w-2xl mb-10">
+            Pantalla completa. Cero teclado físico. Impulsado por BerrIA, el primer asistente autónomo diseñado para quitarte el estrés de tu teléfono.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a
+              href="#preventa"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-led text-carbon text-sm sm:text-base font-semibold tracking-tight hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_32px_rgba(0,255,102,0.22)]"
+            >
+              Desbloquear Preventa VIP
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a
+              href="#berria"
+              class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-surface/75 border border-borderSubtle text-titanium text-sm sm:text-base font-medium hover:border-muted hover:bg-surface transition-all"
+            >
+              Conoce BerrIA
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles discretos del video en la esquina inferior derecha -->
+      <div class="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 flex items-center gap-2">
+        <button
+          id="toggleMuteBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface/85 backdrop-blur-md border border-borderSubtle text-xs font-medium text-titanium hover:border-muted transition-colors"
+          aria-label="Activar o silenciar audio del video"
+        >
+          <svg id="iconMuted" class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <svg id="iconUnmuted" class="w-3.5 h-3.5 text-led hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span id="muteLabel">Activar audio</span>
+        </button>
+
+        <button
+          id="togglePlayBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface/85 backdrop-blur-md border border-borderSubtle text-xs font-medium text-titanium hover:border-muted transition-colors"
+          aria-label="Pausar o reproducir video"
+        >
+          <svg id="iconPause" class="w-3.5 h-3.5 text-titanium" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" />
+          </svg>
+          <svg id="iconPlay" class="w-3.5 h-3.5 text-led hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          </svg>
+          <span id="playLabel">Pausar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SECCIÓN "TODO LO QUE HACE BerrIA" (#berria)
+    ========================================================== -->
+    <section id="berria" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto">
+      <!-- Encabezado -->
+      <div class="max-w-3xl mb-14 sm:mb-16 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-led mb-3">
+          BerrIA — Inteligencia Autónoma
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-titanium leading-tight">
+          Tecnología sin estrés. Una IA que trabaja en silencio.
+        </h2>
+      </div>
+
+      <!-- Contenedor de fotografía macro del smartphone con fallback CSS/SVG flagship -->
+      <div class="reveal mb-16 sm:mb-20">
+        <div class="relative rounded-3xl overflow-hidden bg-surface border border-borderSubtle min-h-[340px] sm:min-h-[460px] flex items-center justify-center">
+          <!-- Imagen real (si existe en el repositorio) -->
+          <img
+            id="phoneMacroImg"
+            src="foto_berria_phone.jpg"
+            alt="BlackBerry × BerrIA pantalla completa con botón lateral LED verde"
+            class="w-full h-[360px] sm:h-[480px] object-cover"
+            onerror="this.classList.add('hidden'); document.getElementById('phoneMacroFallback').classList.remove('hidden');"
+          />
+
+          <!-- Fallback minimalista de alta gama (silueta oscura sin teclado físico + botón lateral LED verde) -->
+          <div id="phoneMacroFallback" class="hidden w-full h-full min-h-[360px] sm:min-h-[480px] flex flex-col items-center justify-center p-8 sm:p-14 relative" style="background: radial-gradient(circle at 60% 50%, rgba(0,255,102,0.08) 0%, rgba(19,21,26,0.95) 58%, #0A0A0C 100%);">
+            <div class="relative flex items-center justify-center">
+              <!-- Silueta minimalista del smartphone -->
+              <div class="relative w-44 sm:w-52 h-80 sm:h-96 rounded-[2.2rem] bg-carbon border-2 border-borderSubtle shadow-[0_30px_80px_rgba(0,0,0,0.85)] flex flex-col justify-between p-5">
+                <!-- Pantalla completa limpia -->
+                <div class="w-12 h-1 rounded-full bg-borderSubtle/80 mx-auto"></div>
+                <div class="text-center">
+                  <span class="led-dot w-2.5 h-2.5 mb-3"></span>
+                  <p class="font-display text-xs tracking-[0.2em] uppercase text-muted">BlackBerry</p>
+                  <p class="text-[11px] text-muted/70 mt-1">Pantalla OLED 6.4" · 0 botones frontales</p>
+                </div>
+                <div class="w-16 h-1 rounded-full bg-borderSubtle/60 mx-auto"></div>
+
+                <!-- Único botón físico lateral con luz LED verde -->
+                <div class="absolute -right-[7px] top-1/2 -translate-y-1/2 w-[6px] h-16 rounded-r-md side-btn-glow"></div>
+                <!-- Etiqueta indicadora del botón -->
+                <div class="hidden sm:flex items-center gap-3 absolute -right-56 top-1/2 -translate-y-1/2">
+                  <div class="w-12 h-[1px] bg-led/60"></div>
+                  <div class="text-left">
+                    <p class="text-xs font-semibold text-led tracking-wide">Botón BerrIA</p>
+                    <p class="text-[11px] text-muted">Único botón físico · LED verde</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Etiqueta discreta de hardware -->
+          <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 px-4 py-2 rounded-full bg-carbon/85 backdrop-blur-md border border-borderSubtle flex items-center gap-2.5">
+            <span class="led-dot w-1.5 h-1.5"></span>
+            <span class="text-xs text-titanium font-medium">Aluminio anodizado Carbón Absoluto · Botón lateral BerrIA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid responsivo de 4 tarjetas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20 sm:mb-28">
+        <!-- Tarjeta 1 -->
+        <article class="reveal rounded-3xl bg-surface border border-borderSubtle p-7 sm:p-9 hover:border-muted/60 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-carbon border border-borderSubtle flex items-center justify-center mb-6 text-led">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-semibold text-titanium mb-3">
+            Filtro Anti-Ruido 24/7
+          </h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Recibes 247 notificaciones al día y casi ninguna importa. BerrIA lee, clasifica y silencia promociones, spam y grupos irrelevantes en segundo plano. El LED verde solo se enciende cuando es una persona real o una urgencia.
+          </p>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="reveal rounded-3xl bg-surface border border-borderSubtle p-7 sm:p-9 hover:border-muted/60 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-carbon border border-borderSubtle flex items-center justify-center mb-6 text-led">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-semibold text-titanium mb-3">
+            Un botón, acciones reales entre apps
+          </h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Olvídate de saltar entre diez aplicaciones. Mantén presionado el botón lateral y dile: 'Confirma mi junta de las 4, pide un auto a casa y avísale a mi familia que voy en camino'. BerrIA lo ejecuta de principio a fin.
+          </p>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="reveal rounded-3xl bg-surface border border-borderSubtle p-7 sm:p-9 hover:border-muted/60 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-carbon border border-borderSubtle flex items-center justify-center mb-6 text-led">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-semibold text-titanium mb-3">
+            Interfaz Dinámica Cero Menús
+          </h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Adiós a las cuadrículas saturadas de 80 íconos. La pantalla se adapta a tu hora y rutina: en la mañana ves agenda y mensajes clave; en la noche, solo llamadas prioritarias y alarma. Fácil desde el minuto uno para cualquier edad.
+          </p>
+        </article>
+
+        <!-- Tarjeta 4 -->
+        <article class="reveal rounded-3xl bg-surface border border-borderSubtle p-7 sm:p-9 hover:border-muted/60 transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-carbon border border-borderSubtle flex items-center justify-center mb-6 text-led">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-semibold text-titanium mb-3">
+            Privacidad Total BlackBerry
+          </h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Fiel a nuestro ADN de seguridad. BerrIA corre 100% encriptada directamente en el chip del dispositivo. Tus datos, conversaciones y rutinas nunca salen de tu teléfono ni se venden a anunciantes.
+          </p>
+        </article>
+      </div>
+
+      <!-- DEMO INTERACTIVA VISUAL: Modo Mañana / Modo Trabajo / Modo Noche -->
+      <div class="reveal rounded-3xl bg-surface border border-borderSubtle p-7 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Controles y explicación -->
+          <div class="lg:col-span-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-led mb-3">
+              Demo Interactiva
+            </p>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold text-titanium mb-4">
+              Una pantalla que entiende tu ritmo.
+            </h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+              Selecciona un momento del día para ver cómo BerrIA transforma la interfaz y elimina todo lo que no necesitas ver ahora mismo.
+            </p>
+
+            <!-- Pestañas tipo píldora -->
+            <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-carbon border border-borderSubtle mb-6" role="tablist" aria-label="Modos de interfaz BerrIA">
+              <button
+                type="button"
+                data-mode="manana"
+                class="demo-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-led text-carbon"
+                role="tab"
+                aria-selected="true"
+              >
+                Modo Mañana
+              </button>
+              <button
+                type="button"
+                data-mode="trabajo"
+                class="demo-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-titanium transition-all"
+                role="tab"
+                aria-selected="false"
+              >
+                Modo Trabajo
+              </button>
+              <button
+                type="button"
+                data-mode="noche"
+                class="demo-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-titanium transition-all"
+                role="tab"
+                aria-selected="false"
+              >
+                Modo Noche
+              </button>
+            </div>
+
+            <p id="modeCaption" class="text-xs sm:text-sm text-muted border-l-2 border-led pl-4 py-1">
+              Al despertar, BerrIA agrupa lo esencial y mantiene silenciado el ruido acumulado durante la madrugada.
+            </p>
+          </div>
+
+          <!-- Mockup del Smartphone -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="relative w-full max-w-[300px] sm:max-w-[320px] rounded-[2.6rem] p-3 bg-[#1A1D24] border border-borderSubtle shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
+              <!-- Botón lateral físico con LED verde -->
+              <div id="mockupSideLed" class="absolute -right-[5px] top-36 w-[5px] h-16 rounded-r-md side-btn-glow"></div>
+
+              <!-- Pantalla interna -->
+              <div class="rounded-[2.1rem] bg-carbon border border-borderSubtle/80 min-h-[470px] p-5 flex flex-col justify-between overflow-hidden">
+                <!-- Barra de estado -->
+                <div class="flex items-center justify-between text-[11px] text-muted pb-3 border-b border-borderSubtle/50">
+                  <span class="font-medium tracking-wide">BerrIA OS</span>
+                  <div class="flex items-center gap-2">
+                    <span id="mockupStatusDot" class="led-dot w-1.5 h-1.5"></span>
+                    <span>5G · 94%</span>
+                  </div>
+                </div>
+
+                <!-- Contenido dinámico de la pantalla -->
+                <div id="mockupScreenContent" class="flex-1 py-5 flex flex-col justify-between screen-fade">
+                  <!-- Renderizado por JS -->
+                </div>
+
+                <!-- Indicador inferior -->
+                <div class="pt-3 flex justify-center">
+                  <div class="w-24 h-1 rounded-full bg-borderSubtle"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. MÓDULO INTERACTIVO DE RESERVA Y ACCESO VIP (#preventa)
+    ========================================================== -->
+    <section id="preventa" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-borderSubtle/60">
+      <div class="max-w-5xl mx-auto">
+        <!-- Encabezado -->
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-borderSubtle mb-5">
+            <span class="led-dot w-2 h-2"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-titanium">Fase 2 Activa</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-titanium leading-tight mb-4">
+            Preventa Exclusiva — Primer Lote de 20,000 Unidades
+          </h2>
+          <p class="text-sm sm:text-lg text-muted leading-relaxed">
+            De los 60,000 registrados en nuestra lista de espera, los primeros 20,000 folios tienen acceso anticipado antes del lanzamiento al público general.
+          </p>
+        </div>
+
+        <!-- Tarjeta Flagship del Configurador -->
+        <div class="reveal rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 lg:p-12 shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <!-- Columna izquierda: Configuración -->
+            <div class="lg:col-span-7 space-y-8">
+              <!-- Acabado único -->
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.15em] text-muted mb-3">1. Acabado</p>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-carbon border border-borderSubtle">
+                  <span
+                    class="w-9 h-9 rounded-full shrink-0 border border-muted/50 shadow-inner"
+                    style="background: radial-gradient(circle at 30% 30%, #2B2E36 0%, #111216 70%, #0A0A0C 100%);"
+                    aria-hidden="true"
+                  ></span>
+                  <div>
+                    <p class="text-sm sm:text-base font-semibold text-titanium">Carbón Absoluto</p>
+                    <p class="text-xs text-muted">Aluminio anodizado mate con botón lateral LED verde.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Capacidad seleccionable -->
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.15em] text-muted mb-3">2. Capacidad</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="radiogroup" aria-label="Capacidad de almacenamiento">
+                  <button
+                    type="button"
+                    data-capacity="256 GB"
+                    data-price="$9,999 MXN"
+                    class="capacity-option text-left p-4 rounded-2xl bg-carbon border-2 border-led transition-all focus:outline-none"
+                    aria-checked="true"
+                    role="radio"
+                  >
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg font-bold text-titanium">256 GB</span>
+                      <span class="capacity-dot w-4 h-4 rounded-full border-4 border-led bg-carbon"></span>
+                    </div>
+                    <p class="text-sm font-medium text-led">$9,999 MXN</p>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-capacity="512 GB"
+                    data-price="$11,999 MXN"
+                    class="capacity-option text-left p-4 rounded-2xl bg-carbon border border-borderSubtle hover:border-muted transition-all focus:outline-none"
+                    aria-checked="false"
+                    role="radio"
+                  >
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-display text-lg font-bold text-titanium">512 GB</span>
+                      <span class="capacity-dot w-4 h-4 rounded-full border border-muted bg-carbon"></span>
+                    </div>
+                    <p class="text-sm font-medium text-muted">$11,999 MXN</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Validación de Folio VIP de Fase 1 -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <label for="folioInput" class="text-xs font-semibold uppercase tracking-[0.15em] text-muted">
+                    3. ¿Tienes tu Folio VIP de Fase 1?
+                  </label>
+                  <button
+                    id="noFolioBtn"
+                    type="button"
+                    class="text-xs text-muted underline underline-offset-4 hover:text-titanium transition-colors"
+                  >
+                    No tengo folio VIP
+                  </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    id="folioInput"
+                    type="text"
+                    placeholder="#04,812"
+                    autocomplete="off"
+                    class="flex-1 px-4 py-3.5 rounded-xl bg-carbon border border-borderSubtle text-titanium placeholder:text-muted/60 text-sm focus:outline-none focus:border-led transition-colors"
+                  />
+                  <button
+                    id="validateFolioBtn"
+                    type="button"
+                    class="px-6 py-3.5 rounded-xl bg-carbon border border-borderSubtle text-titanium text-sm font-semibold hover:border-led hover:text-led transition-all shrink-0"
+                  >
+                    Validar Folio
+                  </button>
+                </div>
+
+                <!-- Estado de validación VIP -->
+                <div id="folioFeedback" class="hidden mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Resumen dinámico y CTA -->
+            <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-carbon border border-borderSubtle p-6 sm:p-7">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.15em] text-muted mb-5">
+                  Resumen de tu equipo
+                </p>
+
+                <div class="space-y-3.5 text-sm border-b border-borderSubtle pb-5 mb-5">
+                  <div class="flex justify-between gap-4">
+                    <span class="text-muted">Modelo</span>
+                    <span class="font-semibold text-titanium">BlackBerry × BerrIA</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-muted">Acabado</span>
+                    <span class="text-titanium">Carbón Absoluto</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-muted">Capacidad</span>
+                    <span id="summaryCapacity" class="text-titanium font-medium">256 GB</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-muted">Estatus</span>
+                    <span id="summaryStatus" class="text-muted text-right">Pendiente de folio</span>
+                  </div>
+                </div>
+
+                <div class="flex items-baseline justify-between mb-6">
+                  <span class="text-sm text-muted">Total estimado</span>
+                  <span id="summaryPrice" class="font-display text-2xl sm:text-3xl font-bold text-titanium">$9,999 MXN</span>
+                </div>
+              </div>
+
+              <div>
+                <button
+                  id="confirmReserveBtn"
+                  type="button"
+                  class="w-full py-4 px-6 rounded-full bg-led text-carbon text-sm sm:text-base font-semibold tracking-tight hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_28px_rgba(0,255,102,0.2)]"
+                >
+                  Confirmar Reserva
+                </button>
+                <p class="text-[11px] text-muted text-center mt-3">
+                  Sin cargos hoy. No se requiere tarjeta de crédito para apartar tu lugar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PRUÉBALO EN PERSONA — EXHIBIDOR POP Y SUCURSALES (#sucursales)
+    ========================================================== -->
+    <section id="sucursales" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-borderSubtle/60 max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12 sm:mb-16 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-led mb-3">
+          Experiencia en Persona
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-titanium leading-tight">
+          Pruébalo en persona.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Izquierda: Fotografía del exhibidor monolítico POP -->
+        <div class="lg:col-span-5 reveal">
+          <figure class="rounded-3xl overflow-hidden bg-surface border border-borderSubtle">
+            <img
+              src="foto_pop_berria.jpg"
+              alt="Exhibidor monolítico POP BlackBerry × BerrIA"
+              class="w-full h-[360px] sm:h-[440px] object-cover"
+              onerror="this.classList.add('hidden'); document.getElementById('popFallback').classList.remove('hidden');"
+            />
+
+            <!-- Fallback visual minimalista del pedestal POP -->
+            <div id="popFallback" class="hidden w-full h-[360px] sm:h-[440px] flex flex-col items-center justify-center p-8 relative" style="background: radial-gradient(circle at 50% 35%, rgba(0,255,102,0.08) 0%, #13151A 60%, #0A0A0C 100%);">
+              <!-- Silueta minimalista del pedestal monolítico -->
+              <div class="flex flex-col items-center">
+                <!-- Dispositivo sobre pedestal -->
+                <div class="w-16 h-28 rounded-xl bg-carbon border border-borderSubtle shadow-2xl relative mb-4 flex items-center justify-center">
+                  <span class="led-dot w-1.5 h-1.5"></span>
+                  <div class="absolute -right-[3px] top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r bg-led"></div>
+                </div>
+                <!-- Monolito de aluminio -->
+                <div class="w-32 h-44 rounded-t-xl bg-gradient-to-b from-[#1E2129] to-[#0E1014] border-x border-t border-borderSubtle flex flex-col items-center pt-5">
+                  <span class="font-display text-[10px] tracking-[0.22em] uppercase text-muted">BlackBerry</span>
+                  <div class="w-6 h-[1px] bg-led/70 mt-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="p-5 sm:p-6 border-t border-borderSubtle text-xs sm:text-sm text-muted leading-relaxed">
+              Pedestal de aluminio anodizado sin acrílicos. Toca el botón lateral y prueba BerrIA en vivo.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Derecha: Selector interactivo por ciudad y tarjetas de sucursales -->
+        <div class="lg:col-span-7 reveal">
+          <!-- Filtros de ciudad -->
+          <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Filtrar sucursales por ciudad">
+            <button type="button" data-city="Todas" class="city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-led text-carbon transition-all">
+              Todas
+            </button>
+            <button type="button" data-city="Metepec" class="city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface border border-borderSubtle text-muted hover:text-titanium transition-all">
+              Metepec
+            </button>
+            <button type="button" data-city="Ciudad de México" class="city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface border border-borderSubtle text-muted hover:text-titanium transition-all">
+              Ciudad de México
+            </button>
+            <button type="button" data-city="Guadalajara" class="city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface border border-borderSubtle text-muted hover:text-titanium transition-all">
+              Guadalajara
+            </button>
+            <button type="button" data-city="Monterrey" class="city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface border border-borderSubtle text-muted hover:text-titanium transition-all">
+              Monterrey
+            </button>
+          </div>
+
+          <!-- Lista de sucursales -->
+          <div id="storesContainer" class="space-y-4">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CIERRE Y FOOTER CORPORATIVO
+    ========================================================== -->
+    <section class="py-24 sm:py-32 px-5 sm:px-8 border-t border-borderSubtle/60 text-center">
+      <div class="max-w-4xl mx-auto reveal">
+        <span class="led-dot w-2.5 h-2.5 mb-7"></span>
+        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-titanium tracking-tight mb-6">
+          Menos estrés. Más control.
+        </h2>
+        <p class="font-display text-base sm:text-lg text-muted">
+          BlackBerry <span class="mx-1">×</span> BerrIA
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-borderSubtle bg-carbon py-10 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-muted">
+      <div class="flex items-center gap-2.5">
+        <span class="led-dot w-1.5 h-1.5"></span>
+        <span class="font-display text-sm font-semibold text-titanium">BlackBerry × BerrIA</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <button type="button" data-legal="Privacidad Encriptada" class="legal-link hover:text-titanium transition-colors">Privacidad Encriptada</button>
+        <button type="button" data-legal="Garantía de 2 Años" class="legal-link hover:text-titanium transition-colors">Garantía de 2 Años</button>
+        <button type="button" data-legal="Soporte" class="legal-link hover:text-titanium transition-colors">Soporte</button>
+        <button type="button" data-legal="Términos de Preventa" class="legal-link hover:text-titanium transition-colors">Términos de Preventa</button>
+      </div>
+
+      <p class="text-center md:text-right">© 2026 BlackBerry Mobile. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DE CONFIRMACIÓN DE RESERVA
+  ========================================================== -->
+  <div
+    id="reserveModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbon/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-surface border border-borderSubtle p-7 sm:p-8 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
+      <!-- Ícono de verificación en Verde LED -->
+      <div class="w-12 h-12 rounded-2xl bg-led/10 border border-led/40 flex items-center justify-center text-led mb-5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <h3 id="modalTitle" class="font-display text-2xl font-bold text-titanium mb-1.5">
+        Reserva Confirmada
+      </h3>
+      <p class="text-xs sm:text-sm text-muted mb-6">
+        Hemos registrado tu solicitud en la Fase 2 de BlackBerry × BerrIA.
+      </p>
+
+      <!-- Número de orden -->
+      <div class="rounded-2xl bg-carbon border border-borderSubtle p-4 mb-5 flex items-center justify-between">
+        <span class="text-xs uppercase tracking-wider text-muted">Número de orden</span>
+        <span id="modalOrderNumber" class="font-display text-base font-bold text-led tracking-wider">BB-MX-00000</span>
+      </div>
+
+      <!-- Detalles -->
+      <div class="space-y-3 text-sm border-b border-borderSubtle pb-5 mb-6">
+        <div class="flex justify-between gap-4">
+          <span class="text-muted">Equipo</span>
+          <span class="text-titanium font-medium">BlackBerry × BerrIA</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-muted">Acabado</span>
+          <span class="text-titanium">Carbón Absoluto</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-muted">Capacidad</span>
+          <span id="modalCapacity" class="text-titanium font-medium">256 GB</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-muted">Precio</span>
+          <span id="modalPrice" class="text-titanium font-semibold">$9,999 MXN</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-muted">Estatus</span>
+          <span id="modalStatus" class="text-right font-medium text-led">Lote VIP Prioritario</span>
+        </div>
+      </div>
+
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="w-full py-3.5 rounded-full bg-led text-carbon text-sm font-semibold hover:brightness-110 transition-all"
+      >
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST DISCRETO DE NOTIFICACIONES (Demos y links legales)
+  ========================================================== -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[calc(100%-2.5rem)] rounded-2xl bg-surface/95 backdrop-blur-xl border border-borderSubtle px-5 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.75)] flex items-center gap-3"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="led-dot w-2 h-2 shrink-0"></span>
+    <p id="toastMessage" class="text-xs sm:text-sm text-titanium leading-snug"></p>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LIMPIO Y AUTOCONTENIDO
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. MENÚ MÓVIL
+      ------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : !isOpen;
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        menuIconOpen.classList.toggle('hidden', shouldOpen);
+        menuIconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      /* -------------------------------------------------------
+         2. CONTROLES DEL VIDEO HERO
+      ------------------------------------------------------- */
+      const heroVideo = document.getElementById('heroVideo');
+      const toggleMuteBtn = document.getElementById('toggleMuteBtn');
+      const muteLabel = document.getElementById('muteLabel');
+      const iconMuted = document.getElementById('iconMuted');
+      const iconUnmuted = document.getElementById('iconUnmuted');
+
+      const togglePlayBtn = document.getElementById('togglePlayBtn');
+      const playLabel = document.getElementById('playLabel');
+      const iconPause = document.getElementById('iconPause');
+      const iconPlay = document.getElementById('iconPlay');
+
+      toggleMuteBtn.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted;
+        const isMuted = heroVideo.muted;
+        muteLabel.textContent = isMuted ? 'Activar audio' : 'Silenciar';
+        iconMuted.classList.toggle('hidden', !isMuted);
+        iconUnmuted.classList.toggle('hidden', isMuted);
+      });
+
+      togglePlayBtn.addEventListener('click', () => {
+        if (heroVideo.paused) {
+          heroVideo.play().catch(() => {});
+          playLabel.textContent = 'Pausar';
+          iconPause.classList.remove('hidden');
+          iconPlay.classList.add('hidden');
+        } else {
+          heroVideo.pause();
+          playLabel.textContent = 'Reproducir';
+          iconPause.classList.add('hidden');
+          iconPlay.classList.remove('hidden');
+        }
+      });
+
+      /* -------------------------------------------------------
+         3. INTERSECTION OBSERVER (Animaciones fade-up)
+      ------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* -------------------------------------------------------
+         4. DEMO INTERACTIVA: MODO MAÑANA / TRABAJO / NOCHE
+      ------------------------------------------------------- */
+      const modeData = {
+        manana: {
+          caption: 'Al despertar, BerrIA agrupa lo esencial y mantiene silenciado el ruido acumulado durante la madrugada.',
+          ledDimmed: false,
+          html: `
+            <div>
+              <div class="flex items-baseline justify-between mb-1">
+                <span class="font-display text-4xl font-bold text-titanium">07:30</span>
+                <span class="text-xs text-muted">Despejado · 19°C</span>
+              </div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-led mb-5">Modo Mañana</p>
+
+              <div class="space-y-2.5">
+                <div class="p-3 rounded-2xl bg-surface border border-borderSubtle">
+                  <p class="text-[11px] text-muted mb-1">2 mensajes clave</p>
+                  <p class="text-xs font-medium text-titanium">Mamá · "¿Desayunamos el domingo?"</p>
+                  <p class="text-xs font-medium text-titanium mt-1">Dirección · "Presentación lista para 09:30"</p>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-surface border border-borderSubtle flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] text-muted">Primera junta</p>
+                    <p class="text-xs font-semibold text-titanium">Revisión Q4 — 09:30</p>
+                  </div>
+                  <span class="led-dot w-2 h-2"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-borderSubtle/60 flex items-center gap-2 text-[11px] text-muted">
+              <span class="text-led font-semibold">✓</span>
+              <span>38 notificaciones silenciadas durante la noche</span>
+            </div>
+          `,
+        },
+        trabajo: {
+          caption: 'Durante tu jornada, BerrIA bloquea distracciones y ejecuta acciones completas entre aplicaciones con un solo toque.',
+          ledDimmed: false,
+          html: `
+            <div>
+              <div class="flex items-baseline justify-between mb-1">
+                <span class="font-display text-4xl font-bold text-titanium">14:15</span>
+                <span class="text-xs text-led font-medium">Enfoque activo</span>
+              </div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-muted mb-5">Modo Trabajo</p>
+
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSubtle">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="text-[11px] text-muted">Agenda prioritaria</p>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-led/15 text-led font-medium">Confirmada</span>
+                  </div>
+                  <p class="text-xs font-semibold text-titanium">Junta de las 16:00 confirmada</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-led/10 border border-led/40">
+                  <p class="text-[10px] uppercase tracking-wider text-led font-semibold mb-1.5">Acción BerrIA lista</p>
+                  <p class="text-xs font-medium text-titanium">Pedir auto a casa · Avisar a familia</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-borderSubtle/60 flex items-center justify-between text-[11px] text-muted">
+              <span>114 distracciones bloqueadas hoy</span>
+              <span class="led-dot w-1.5 h-1.5"></span>
+            </div>
+          `,
+        },
+        noche: {
+          caption: 'Al llegar la noche, la interfaz se apaga al mínimo para cuidar tu descanso. Solo emergencias y tu alarma.',
+          ledDimmed: true,
+          html: `
+            <div>
+              <div class="flex items-baseline justify-between mb-1">
+                <span class="font-display text-4xl font-bold text-titanium">22:45</span>
+                <span class="text-xs text-muted">Descanso profundo</span>
+              </div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-muted mb-5">Modo Noche</p>
+
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-2xl bg-surface/70 border border-borderSubtle/80">
+                  <p class="text-[11px] text-muted mb-1">Llamadas permitidas</p>
+                  <p class="text-xs font-medium text-titanium">Solo Familia y Emergencias</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-surface/70 border border-borderSubtle/80 flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] text-muted">Alarma configurada</p>
+                    <p class="font-display text-lg font-bold text-titanium">07:00</p>
+                  </div>
+                  <span class="text-[11px] text-muted">Mañana</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-borderSubtle/50 flex items-center gap-2 text-[11px] text-muted">
+              <span class="led-dot-dim w-2 h-2"></span>
+              <span>LED verde en reposo tenue</span>
+            </div>
+          `,
+        },
+      };
+
+      const demoTabs = document.querySelectorAll('.demo-tab');
+      const mockupScreenContent = document.getElementById('mockupScreenContent');
+      const modeCaption = document.getElementById('modeCaption');
+      const mockupSideLed = document.getElementById('mockupSideLed');
+      const mockupStatusDot = document.getElementById('mockupStatusDot');
+
+      function setDemoMode(modeKey) {
+        const data = modeData[modeKey];
+        if (!data) return;
+
+        demoTabs.forEach((tab) => {
+          const isActive = tab.dataset.mode === modeKey;
+          tab.setAttribute('aria-selected', String(isActive));
+          if (isActive) {
+            tab.classList.add('bg-led', 'text-carbon', 'font-semibold');
+            tab.classList.remove('text-muted', 'hover:text-titanium', 'font-medium');
+          } else {
+            tab.classList.remove('bg-led', 'text-carbon', 'font-semibold');
+            tab.classList.add('text-muted', 'hover:text-titanium', 'font-medium');
+          }
+        });
+
+        // Re-disparar animación suave
+        mockupScreenContent.classList.remove('screen-fade');
+        void mockupScreenContent.offsetWidth;
+        mockupScreenContent.innerHTML = data.html;
+        mockupScreenContent.classList.add('screen-fade');
+
+        modeCaption.textContent = data.caption;
+        mockupSideLed.classList.toggle('dimmed', data.ledDimmed);
+        mockupStatusDot.className = data.ledDimmed ? 'led-dot-dim w-1.5 h-1.5' : 'led-dot w-1.5 h-1.5';
+      }
+
+      demoTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setDemoMode(tab.dataset.mode));
+      });
+
+      // Inicializar en Modo Mañana
+      setDemoMode('manana');
+
+      /* -------------------------------------------------------
+         5. CONFIGURADOR DE PREVENTA VIP Y MODAL
+      ------------------------------------------------------- */
+      let selectedCapacity = '256 GB';
+      let selectedPrice = '$9,999 MXN';
+      let isVipValidated = false;
+
+      const capacityOptions = document.querySelectorAll('.capacity-option');
+      const summaryCapacity = document.getElementById('summaryCapacity');
+      const summaryPrice = document.getElementById('summaryPrice');
+      const summaryStatus = document.getElementById('summaryStatus');
+
+      const folioInput = document.getElementById('folioInput');
+      const validateFolioBtn = document.getElementById('validateFolioBtn');
+      const noFolioBtn = document.getElementById('noFolioBtn');
+      const folioFeedback = document.getElementById('folioFeedback');
+
+      capacityOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCapacity = btn.dataset.capacity;
+          selectedPrice = btn.dataset.price;
+
+          capacityOptions.forEach((opt) => {
+            const isSelected = opt === btn;
+            opt.setAttribute('aria-checked', String(isSelected));
+            const dot = opt.querySelector('.capacity-dot');
+            const priceText = opt.querySelector('p');
+
+            if (isSelected) {
+              opt.classList.remove('border', 'border-borderSubtle');
+              opt.classList.add('border-2', 'border-led');
+              dot.className = 'capacity-dot w-4 h-4 rounded-full border-4 border-led bg-carbon';
+              priceText.classList.remove('text-muted');
+              priceText.classList.add('text-led');
+            } else {
+              opt.classList.remove('border-2', 'border-led');
+              opt.classList.add('border', 'border-borderSubtle');
+              dot.className = 'capacity-dot w-4 h-4 rounded-full border border-muted bg-carbon';
+              priceText.classList.remove('text-led');
+              priceText.classList.add('text-muted');
+            }
+          });
+
+          summaryCapacity.textContent = selectedCapacity;
+          summaryPrice.textContent = selectedPrice;
+        });
+      });
+
+      function showNoFolioMessage() {
+        isVipValidated = false;
+        folioFeedback.className = 'mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed bg-carbon border border-borderSubtle text-titanium';
+        folioFeedback.textContent = 'Venta al público general disponible al terminar la ventana VIP. Puedes apartar tu lugar en el segundo lote.';
+        summaryStatus.textContent = 'Apartado Segundo Lote';
+        summaryStatus.className = 'text-titanium text-right';
+      }
+
+      function validateFolio() {
+        const raw = folioInput.value.trim();
+        // Acepta cualquier formato numérico como #04812, #04,812, 04812
+        const hasValidNumericFormat = /^#?\s*\d[\d,\s.-]*$/.test(raw) && /\d/.test(raw);
+
+        if (hasValidNumericFormat) {
+          isVipValidated = true;
+          folioFeedback.className = 'mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed bg-led/10 border border-led/50 text-led font-medium';
+          folioFeedback.textContent = '✓ Acceso Prioritario Desbloqueado — Lote VIP de los primeros 20,000. Envío prioritario sin costo.';
+          summaryStatus.textContent = 'Lote VIP Prioritario · Envío sin costo';
+          summaryStatus.className = 'text-led font-medium text-right';
+        } else {
+          showNoFolioMessage();
+        }
+      }
+
+      validateFolioBtn.addEventListener('click', validateFolio);
+      folioInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          validateFolio();
+        }
+      });
+
+      noFolioBtn.addEventListener('click', () => {
+        folioInput.value = '';
+        showNoFolioMessage();
+      });
+
+      // Modal de confirmación
+      const reserveModal = document.getElementById('reserveModal');
+      const confirmReserveBtn = document.getElementById('confirmReserveBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalOrderNumber = document.getElementById('modalOrderNumber');
+      const modalCapacity = document.getElementById('modalCapacity');
+      const modalPrice = document.getElementById('modalPrice');
+      const modalStatus = document.getElementById('modalStatus');
+
+      function openReserveModal() {
+        const randomNum = Math.floor(10000 + Math.random() * 90000);
+        modalOrderNumber.textContent = `BB-MX-${randomNum}`;
+        modalCapacity.textContent = selectedCapacity;
+        modalPrice.textContent = selectedPrice;
+
+        if (isVipValidated) {
+          modalStatus.textContent = 'Lote VIP Prioritario (Envío sin costo)';
+          modalStatus.className = 'text-right font-medium text-led';
+        } else {
+          modalStatus.textContent = 'Apartado Segundo Lote';
+          modalStatus.className = 'text-right font-medium text-titanium';
+        }
+
+        reserveModal.classList.remove('hidden');
+        reserveModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReserveModal() {
+        reserveModal.classList.add('hidden');
+        reserveModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      confirmReserveBtn.addEventListener('click', openReserveModal);
+      closeModalBtn.addEventListener('click', closeReserveModal);
+      reserveModal.addEventListener('click', (e) => {
+        if (e.target === reserveModal) closeReserveModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !reserveModal.classList.contains('hidden')) {
+          closeReserveModal();
+        }
+      });
+
+      /* -------------------------------------------------------
+         6. TOAST DISCRETO
+      ------------------------------------------------------- */
+      const toastEl = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 4200);
+      }
+
+      /* -------------------------------------------------------
+         7. SUCURSALES Y FILTRO POR CIUDAD
+      ------------------------------------------------------- */
+      const stores = [
+        {
+          id: 'metepec',
+          city: 'Metepec',
+          name: 'Galerías Metepec',
+          address: 'Planta Baja, Zona Tecnología',
+          hours: 'Lun–Dom 11:00–21:00',
+        },
+        {
+          id: 'antara',
+          city: 'Ciudad de México',
+          name: 'Antara Fashion Hall, Polanco',
+          address: 'Av. Ejército Nacional 843-B, Granada',
+          hours: 'Lun–Dom 11:00–21:00',
+        },
+        {
+          id: 'santafe',
+          city: 'Ciudad de México',
+          name: 'Centro Santa Fe — Nivel 2',
+          address: 'Vasco de Quiroga 3800, Contadero',
+          hours: 'Lun–Dom 11:00–21:00',
+        },
+        {
+          id: 'andares',
+          city: 'Guadalajara',
+          name: 'Andares — Paseo Andares',
+          address: 'Blvd. Puerta de Hierro 4965, Zapopan',
+          hours: 'Lun–Dom 11:00–21:00',
+        },
+        {
+          id: 'puntovalle',
+          city: 'Monterrey',
+          name: 'Punto Valle — The Town Center',
+          address: 'Río Missouri 555, San Pedro Garza García',
+          hours: 'Lun–Dom 11:00–21:00',
+        },
+      ];
+
+      const bookedDemos = new Set();
+      const storesContainer = document.getElementById('storesContainer');
+      const cityFilters = document.querySelectorAll('.city-filter');
+
+      function renderStores(filterCity) {
+        const filtered = filterCity === 'Todas' ? stores : stores.filter((s) => s.city === filterCity);
+        storesContainer.innerHTML = filtered
+          .map((store) => {
+            const isBooked = bookedDemos.has(store.id);
+            return `
+              <div class="rounded-2xl bg-surface border border-borderSubtle p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-muted/60 transition-colors">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-led">${store.city}</span>
+                  <h3 class="font-display text-lg font-semibold text-titanium mt-0.5">${store.name}</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-1">${store.address}</p>
+                  <p class="text-xs text-muted/80 mt-0.5">${store.hours}</p>
+                </div>
+                <button
+                  type="button"
+                  data-store-id="${store.id}"
+                  class="book-demo-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                    isBooked
+                      ? 'bg-led/15 border border-led/50 text-led cursor-default'
+                      : 'bg-carbon border border-borderSubtle text-titanium hover:border-led hover:text-led'
+                  }"
+                >
+                  ${isBooked ? '✓ Demo solicitada' : 'Agendar demo en tienda'}
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        // Asignar eventos a botones de demo
+        storesContainer.querySelectorAll('.book-demo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.storeId;
+            const store = stores.find((s) => s.id === id);
+            if (!store) return;
+            bookedDemos.add(id);
+            btn.textContent = '✓ Demo solicitada';
+            btn.className = 'book-demo-btn shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-led/15 border border-led/50 text-led cursor-default';
+            showToast(`Demo solicitada en ${store.name} (${store.hours}). Te esperamos.`);
+          });
+        });
+      }
+
+      cityFilters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const city = btn.dataset.city;
+          cityFilters.forEach((b) => {
+            const active = b === btn;
+            if (active) {
+              b.className = 'city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-led text-carbon transition-all';
+            } else {
+              b.className = 'city-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-surface border border-borderSubtle text-muted hover:text-titanium transition-all';
+            }
+          });
+          renderStores(city);
+        });
+      });
+
+      renderStores('Todas');
+
+      /* -------------------------------------------------------
+         8. LINKS SIMULADOS DEL FOOTER
+      ------------------------------------------------------- */
+      const legalMessages = {
+        'Privacidad Encriptada': 'BerrIA procesa el 100% de tus datos localmente en el chip de seguridad BlackBerry.',
+        'Garantía de 2 Años': 'Todos los equipos BlackBerry × BerrIA incluyen 2 años de garantía oficial en México.',
+        'Soporte': 'Atención prioritaria 24/7 para propietarios del Primer Lote VIP desde el primer día.',
+        'Términos de Preventa': 'Tu reserva asegura prioridad de compra sin cargos anticipados hasta la confirmación de envío.',
+      };
+
+      document.querySelectorAll('.legal-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.legal;
+          showToast(legalMessages[key] || key);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
